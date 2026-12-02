@@ -111,9 +111,9 @@ final class client_test extends \advanced_testcase {
         $this->assertSame(client::STATUS_ERROR, $this->recording_client(['error' => 'boom'], 500)->get_challenge(43)['status']);
         $this->assertDebuggingCalled();
 
-        // A network failure (no HTTP status).
+        // A network failure (no HTTP status): a supported setup, so no debugging message.
         $this->assertSame(client::STATUS_ERROR, $this->recording_client(null, 0, 28)->get_challenge(44)['status']);
-        $this->assertDebuggingCalled();
+        $this->assertDebuggingNotCalled();
 
         // A 200 whose body is not JSON.
         $client = new class ('https://ml-arena.example') extends client {

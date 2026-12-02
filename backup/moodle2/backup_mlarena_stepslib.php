@@ -35,7 +35,7 @@ class backup_mlarena_activity_structure_step extends backup_activity_structure_s
         // The mlarena module stores no per-user data.
         $mlarena = new backup_nested_element('mlarena', ['id'], [
             'name', 'intro', 'introformat', 'reftype', 'competitionid', 'joincode',
-            'display', 'iframeheight', 'showleaderboard', 'leaderboardcourseid', 'timemodified',
+            'display', 'iframeheight', 'showleaderboard', 'timemodified',
         ]);
 
         // Define sources.

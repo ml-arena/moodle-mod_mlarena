@@ -48,6 +48,8 @@ class restore_mlarena_activity_structure_step extends restore_activity_structure
 
         $data = (object)$data;
         $data->course = $this->get_courseid();
+        // A backup made before v1.0.0-rc1 still carries the dropped leaderboardcourseid field.
+        unset($data->leaderboardcourseid);
 
         $newitemid = $DB->insert_record('mlarena', $data);
         $this->apply_activity_instance($newitemid);

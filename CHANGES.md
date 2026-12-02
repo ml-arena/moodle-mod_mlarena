@@ -2,6 +2,31 @@
 
 All notable changes to mod_mlarena are documented here.
 
+## v1.0.0-rc1 (2026-12-03)
+
+Release candidate for the Moodle Plugins directory. No change for teachers or
+learners beyond the privacy text; the database upgrade drops one unused column.
+
+* Supports Moodle 4.5 (LTS), 5.1, 5.2 and 5.3 (LTS)
+  (`$plugin->supported = [405, 503]`). CI tests each branch at its lowest and
+  highest supported PHP, on PostgreSQL 17, and on MariaDB 11.4 for 4.5 and 5.3.
+  5.0 is no longer tested: its security support ended on 2026-10-05.
+* The upgrade drops the `leaderboardcourseid` column, unused since
+  v1.0.0-beta4. Backups no longer carry it; restoring an older backup that
+  does still works (the field is ignored).
+* Removed the legacy `$plugin->cron` key from `version.php`.
+* The privacy metadata says that, in embedded display, the learner's browser
+  loads ML-Arena directly, so ML-Arena receives the request data any website
+  receives (IP address, user agent).
+* When the Moodle server gets no HTTP answer from ML-Arena (no outbound access,
+  a timeout, or a host the site's cURL security blocks), the page shows its
+  notice without a developer debugging message: that is a supported setup.
+  An HTTP error status or an unexpected payload still emits one.
+* Behat coverage (`tests/behat/course_link.feature`): a course link shows the
+  enrol button, the join code and the "could not be loaded" notice with
+  ML-Arena unreachable.
+* README: the `public/` web root came with Moodle 5.1, not 5.0.
+
 ## v1.0.0-beta4 (2026-12-02)
 
 Since 2026-11-20 every code challenge's board declares an `energy` and a `mass`

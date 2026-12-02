@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'mod_mlarena';       // Full frankenstyle name of the plugin.
-$plugin->version   = 2026120200;          // The current plugin version (Date: YYYYMMDDXX).
+$plugin->version   = 2026120300;          // The current plugin version (Date: YYYYMMDDXX).
 $plugin->requires  = 2024100700;          // Requires Moodle 4.5 (LTS) or later.
-$plugin->maturity  = MATURITY_BETA;
-$plugin->release   = 'v1.0.0-beta4';      // Human-friendly version name.
-$plugin->cron      = 0;
+$plugin->supported = [405, 503];          // Tested on 4.5 LTS to 5.3 LTS: keep in step with the CI matrix.
+$plugin->maturity  = MATURITY_RC;         // MATURITY_STABLE with a 'v1.0.0' release for a stable release.
+$plugin->release   = 'v1.0.0-rc1';        // Human-friendly version name.

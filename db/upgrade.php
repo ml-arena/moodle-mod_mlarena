@@ -29,6 +29,22 @@
  * @return bool
  */
 function xmldb_mlarena_upgrade($oldversion) {
-    // No upgrade steps yet: this is the first released version.
+    global $DB;
+
+    $dbman = $DB->get_manager();
+
+    if ($oldversion < 2026120300) {
+        // Drop mlarena.leaderboardcourseid: no longer read nor written since v1.0.0-beta4,
+        // which stopped filtering the leaderboard by an ML-Arena course id.
+        $table = new xmldb_table('mlarena');
+        $field = new xmldb_field('leaderboardcourseid');
+
+        if ($dbman->field_exists($table, $field)) {
+            $dbman->drop_field($table, $field);
+        }
+
+        upgrade_mod_savepoint(true, 2026120300, 'mlarena');
+    }
+
     return true;
 }

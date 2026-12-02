@@ -27,7 +27,8 @@ and keys ML-Arena removed.
 
 ## Requirements
 
-* Moodle 4.5 (LTS) or later.
+* Moodle 4.5 (LTS) or later. Tested on 4.5, 5.1, 5.2 and 5.3, with
+  PostgreSQL and MariaDB.
 * Outbound HTTPS access from the Moodle server to your ML-Arena base URL
   (default `https://ml-arena.com`) for the optional metadata/leaderboard
   features. The launch button and embed work without server-side access.
@@ -35,7 +36,7 @@ and keys ML-Arena removed.
 ## Installation
 
 1. Copy this repository into `mod/mlarena` of your Moodle site
-   (`public/mod/mlarena` on Moodle 5.0+, which moved the web root under
+   (`public/mod/mlarena` on Moodle 5.1+, which moved the web root under
    `public/`):
 
    ```bash

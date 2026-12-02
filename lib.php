@@ -114,8 +114,7 @@ function mlarena_delete_instance($id) {
  * Normalise submitted form data into a storable record.
  *
  * Fields that do not apply to the chosen reference type are cleared so the
- * stored row is unambiguous. The `leaderboardcourseid` column is no longer
- * read nor written (v1.0.0-beta4): a stored value stays as it is.
+ * stored row is unambiguous.
  *
  * @param stdClass $data Submitted form data.
  * @return stdClass

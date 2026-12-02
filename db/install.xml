@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="mod/mlarena/db" VERSION="20260701" COMMENT="XMLDB file for the ML-Arena challenge activity module"
+<XMLDB PATH="mod/mlarena/db" VERSION="20261203" COMMENT="XMLDB file for the ML-Arena challenge activity module"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
 >
@@ -17,7 +17,6 @@
         <FIELD NAME="display" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="How to present the activity: 0=landing page, 1=embedded iframe."/>
         <FIELD NAME="iframeheight" TYPE="int" LENGTH="6" NOTNULL="true" DEFAULT="720" SEQUENCE="false" COMMENT="Iframe height in pixels when display=embed."/>
         <FIELD NAME="showleaderboard" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Whether to render the challenge leaderboard on the activity page."/>
-        <FIELD NAME="leaderboardcourseid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Optional ML-Arena course id used to filter the leaderboard to that course's students."/>
         <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Timestamp of the last modification."/>
       </FIELDS>
       <KEYS>

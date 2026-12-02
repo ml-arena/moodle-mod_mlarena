@@ -285,7 +285,11 @@ class client {
      *
      * Network and decoding errors are not thrown: they are reported in the
      * result so the activity page degrades gracefully (the launch button
-     * needs no server access); a debugging message is emitted for developers.
+     * needs no server access). An HTTP error status or an undecodable body
+     * emits a debugging message for developers. No HTTP answer at all (the
+     * site has no outbound access, the request timed out, or the site's
+     * cURL security blocks the host) emits none: that is a supported setup,
+     * and the page already shows its notice.
      *
      * @param string $path Path beginning with a slash, appended to the base URL.
      * @return array The result (see the class comment).
@@ -299,7 +303,10 @@ class client {
         if ($errno === 0 && $httpcode === 410) {
             return self::result(self::STATUS_GONE);
         }
-        if ($errno !== 0 || $httpcode < 200 || $httpcode >= 300) {
+        if ($errno !== 0 || $httpcode === 0) {
+            return self::result(self::STATUS_ERROR);
+        }
+        if ($httpcode < 200 || $httpcode >= 300) {
             debugging('mod_mlarena: request to ' . $path . ' failed (http ' . $httpcode . ').', DEBUG_DEVELOPER);
             return self::result(self::STATUS_ERROR);
         }
