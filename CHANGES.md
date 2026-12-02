@@ -14,6 +14,9 @@ leaderboard could not be loaded" on those boards. Upgrade required.
 * A format the plugin does not know reads as a plain number at its precision
   (its unit in the header) instead of refusing the board. Only an envelope
   without exactly one ranking descriptor, or with missing keys, is refused.
+* The platform energy cell also shows the row's CO₂e when the board hides the
+  `co2e` descriptor, as on ML-Arena (new `co2ecompanion` string).
+* A whole byte size drops its decimals ("100 MB"), as on ML-Arena.
 * Removed the *Episodes* column (`n_episodes_total`, 0 on every board but
   reinforcement-learning ones): the metric descriptors carry what a board shows.
   Removed the now unused `episodes` language string.
@@ -49,6 +52,9 @@ leaderboard could not be loaded" on those boards. Upgrade required.
   address). Launch links stay on `/viewchallenge/{id}`, which ML-Arena
   redirects to the challenge page for good (a challenge's slug changes on
   rename, its id never does).
+* The join code field also takes the enrolment link
+  (`https://ml-arena.com/enroll/CODE`): the code is its last path segment.
+  beta3 stripped the link's punctuation into one invalid code.
 * Fixed `mod_form.php` reading `$CFG` without `global $CFG`.
 * The privacy metadata says the challenge id or join code is what is sent.
 

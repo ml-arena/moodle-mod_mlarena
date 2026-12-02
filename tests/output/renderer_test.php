@@ -174,8 +174,11 @@ final class renderer_test extends \advanced_testcase {
         $this->assertStringContainsString(format_float(12.5, 1) . "\u{202F}s", $html);
         $this->assertStringContainsString('Energy', $html);
         $this->assertStringContainsString(format_float(4.2, 2) . "\u{202F}mWh", $html);
+        // The hidden platform co2e is printed in the energy cell, as on the ML-Arena console.
+        $this->assertStringContainsString(format_float(210, 2) . "\u{202F}mg CO₂e", $html);
         $this->assertStringNotContainsString('Max step time', $html);
-        $this->assertStringNotContainsString('CO2e', $html);
+        // The hidden co2e descriptor is no column of its own: its label shows once, in the energy header.
+        $this->assertSame(1, substr_count($html, 'CO₂e / run'));
         // No Episodes column: the descriptors carry what a board shows.
         $this->assertStringNotContainsString('Episodes', $html);
         // An open challenge's board names its participants: no Passed column, no withheld note.

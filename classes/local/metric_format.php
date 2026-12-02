@@ -97,6 +97,26 @@ class metric_format {
     }
 
     /**
+     * The descriptor shown beside a platform `energy` value: the platform `co2e` one, when the
+     * declaration hides it (the ML-Arena console prints "… CO₂e" in the energy cell).
+     *
+     * @param array[] $specs Every descriptor of the board.
+     * @param array $spec The descriptor of the cell.
+     * @return array|null The `co2e` descriptor, or null.
+     */
+    public static function footprint_companion(array $specs, array $spec): ?array {
+        if (($spec['source'] ?? null) !== 'platform' || $spec['key'] !== 'energy') {
+            return null;
+        }
+        foreach ($specs as $other) {
+            if (($other['source'] ?? null) === 'platform' && $other['key'] === 'co2e') {
+                return empty($other['visible']) ? $other : null;
+            }
+        }
+        return null;
+    }
+
+    /**
      * The column header of a descriptor: its label, plus the unit when the value does not carry it.
      *
      * @param array $spec The metric descriptor.
@@ -121,7 +141,9 @@ class metric_format {
             return '0' . self::NARROW_NBSP . 'B';
         }
         $i = (int)min(count(self::BYTE_UNITS) - 1, max(0, floor(log(abs($bytes)) / log(1024))));
-        return format_float($bytes / (1024 ** $i), $i === 0 ? 0 : $precision) . self::NARROW_NBSP . self::BYTE_UNITS[$i];
+        $scaled = $bytes / (1024 ** $i);
+        // A whole size drops its decimals ("100 MB", not "100.00 MB"), as on the ML-Arena console.
+        return format_float($scaled, floor($scaled) == $scaled ? 0 : $precision) . self::NARROW_NBSP . self::BYTE_UNITS[$i];
     }
 
     /**

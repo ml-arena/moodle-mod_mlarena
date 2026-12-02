@@ -135,4 +135,19 @@ final class lib_test extends \advanced_testcase {
         set_config('iframeheight', '', 'mod_mlarena');
         $this->assertSame(720, mlarena_get_iframeheight((object)['iframeheight' => 0]));
     }
+
+    /**
+     * A join code is taken from a pasted enrolment link.
+     *
+     * @covers ::mlarena_parse_joincode
+     */
+    public function test_parse_joincode(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/mod/mlarena/locallib.php');
+
+        $this->assertSame('N1DX2QA4', mlarena_parse_joincode(' N1DX2QA4 '));
+        $this->assertSame('N1DX2QA4', mlarena_parse_joincode('https://ml-arena.com/enroll/N1DX2QA4'));
+        $this->assertSame('N1DX2QA4', mlarena_parse_joincode('https://ml-arena.com/enroll/N1DX2QA4/'));
+        $this->assertSame('', mlarena_parse_joincode('   '));
+    }
 }

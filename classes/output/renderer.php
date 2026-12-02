@@ -269,12 +269,15 @@ class renderer extends \plugin_renderer_base {
      * @return string|null
      */
     protected static function date_text($date): ?string {
-        if (!is_string($date) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+        if (!is_string($date)) {
             return null;
         }
         // A calendar date, not an instant: read and shown in UTC so it never shifts a day.
-        $timestamp = (new \DateTimeImmutable($date, new \DateTimeZone('UTC')))->getTimestamp();
-        return userdate($timestamp, get_string('strftimedate', 'langconfig'), 'UTC');
+        $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $date, new \DateTimeZone('UTC'));
+        if ($parsed === false || $parsed->format('Y-m-d') !== $date) {
+            return null;
+        }
+        return userdate($parsed->getTimestamp(), get_string('strftimedate', 'langconfig'), 'UTC');
     }
 
     /**
@@ -348,7 +351,13 @@ class renderer extends \plugin_renderer_base {
                 $value = isset($row['metrics']) && is_array($row['metrics']) && array_key_exists($spec['key'], $row['metrics'])
                     ? $row['metrics'][$spec['key']]
                     : null;
-                $cells[] = s(metric_format::format($value, $spec));
+                $text = metric_format::format($value, $spec);
+                $companion = metric_format::footprint_companion($envelope['challenge']['metrics'], $spec);
+                $extra = $companion !== null ? ($row['metrics'][$companion['key']] ?? null) : null;
+                if ($extra !== null) {
+                    $text .= ' ' . get_string('co2ecompanion', 'mlarena', metric_format::format($extra, $companion));
+                }
+                $cells[] = s($text);
             }
             if ($haspassed) {
                 $passed = $row['passed'] ?? null;

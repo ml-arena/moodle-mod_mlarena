@@ -32,6 +32,7 @@ $string['challengeid_help'] = 'The numeric id of the ML-Arena challenge. Its aut
 
 Only a public challenge shows its details and leaderboard here: an open challenge, or a challenge of a public ML-Arena course. For a challenge of a private course, add a **Course (join code)** activity instead.';
 $string['challengenotpublic'] = 'This challenge is not public on ML-Arena. A challenge of a private course cannot be shown here: link its course with a Course (join code) activity instead.';
+$string['co2ecompanion'] = '{$a} CO₂e';
 $string['coursechallenges'] = 'Challenges';
 $string['coursechallengesmore'] = 'and {$a} more';
 $string['coursedates'] = 'From {$a->start} to {$a->end}';
@@ -57,7 +58,7 @@ $string['error_joincode_required'] = 'Enter the course join code.';
 $string['iframeheight'] = 'Embed height (pixels)';
 $string['iframeheight_help'] = 'Height in pixels of the embedded iframe when the display type is set to embedded.';
 $string['joincode'] = 'Course join code';
-$string['joincode_help'] = 'The join code (or enrolment link) of the ML-Arena academic course. Students visiting the activity are sent to the ML-Arena enrolment page for this code.';
+$string['joincode_help'] = 'The join code of the ML-Arena course, or its enrolment link (the code is taken from it). Students visiting the activity are sent to the ML-Arena enrolment page for this code.';
 $string['joincodehint'] = 'Use the join code {$a} to enrol on ML-Arena.';
 $string['leaderboard'] = 'Leaderboard';
 $string['leaderboardempty'] = 'No entries on the leaderboard yet.';

@@ -57,6 +57,8 @@ final class metric_format_test extends \basic_testcase {
         $this->assertSame(format_float(1.5, 2) . $nbsp . 's', metric_format::format(1.5, $this->spec('seconds', 2)));
         $this->assertSame(format_float(1.5, 1) . $nbsp . 'MB', metric_format::format(1572864, $this->spec('bytes', 1)));
         $this->assertSame('0' . $nbsp . 'B', metric_format::format(0, $this->spec('bytes', 1)));
+        // A whole size drops its decimals, as on the ML-Arena console.
+        $this->assertSame('100' . $nbsp . 'MB', metric_format::format(100 * 1048576, $this->spec('bytes', 2)));
         $this->assertSame(format_float(12, 0) . $nbsp . '€', metric_format::format(12.0, $this->spec('currency', 2, '€')));
         $this->assertSame(format_float(12.5, 2) . $nbsp . '€', metric_format::format(12.5, $this->spec('currency', 2, '€')));
     }

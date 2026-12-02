@@ -40,7 +40,7 @@
       },
       {
         "key": "energy",
-        "label": "Energy",
+        "label": "Energy \u00b7 CO\u2082e / run",
         "source": "platform",
         "agg": "mean",
         "order": "asc",
@@ -52,7 +52,7 @@
       },
       {
         "key": "co2e",
-        "label": "CO2e / run",
+        "label": "CO\u2082e / run",
         "source": "platform",
         "agg": "mean",
         "order": "asc",

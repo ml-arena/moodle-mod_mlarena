@@ -72,7 +72,7 @@ class mod_mlarena_mod_form extends moodleform_mod {
 
         // Join code (shown for course reference).
         $mform->addElement('text', 'joincode', get_string('joincode', 'mlarena'), ['size' => '24']);
-        $mform->setType('joincode', PARAM_ALPHANUMEXT);
+        $mform->setType('joincode', PARAM_RAW_TRIMMED);
         $mform->addHelpButton('joincode', 'joincode', 'mlarena');
         $mform->hideIf('joincode', 'reftype', 'neq', MLARENA_REF_COURSE);
 
@@ -133,7 +133,7 @@ class mod_mlarena_mod_form extends moodleform_mod {
         $errors = parent::validation($data, $files);
 
         if ($data['reftype'] === MLARENA_REF_COURSE) {
-            if (trim($data['joincode'] ?? '') === '') {
+            if (mlarena_parse_joincode($data['joincode'] ?? '') === '') {
                 $errors['joincode'] = get_string('error_joincode_required', 'mlarena');
             }
         } else {

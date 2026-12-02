@@ -121,3 +121,20 @@ function mlarena_get_intro($mlarena, $cm) {
     }
     return format_module_intro('mlarena', $mlarena, $cm->id);
 }
+
+/**
+ * The join code in what a teacher pasted: a bare code, or an enrolment link such as
+ * `https://ml-arena.com/enroll/ABC123` (its last path segment).
+ *
+ * @param string $input The submitted value.
+ * @return string The code (letters, digits, `-` and `_`), or '' when there is none.
+ */
+function mlarena_parse_joincode(string $input): string {
+    $input = trim($input);
+    $path = parse_url($input, PHP_URL_PATH);
+    if (is_string($path) && strpos($input, '/') !== false) {
+        $segments = array_values(array_filter(explode('/', $path), 'strlen'));
+        $input = $segments ? end($segments) : '';
+    }
+    return clean_param($input, PARAM_ALPHANUMEXT);
+}

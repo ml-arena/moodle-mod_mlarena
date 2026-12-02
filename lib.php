@@ -125,6 +125,7 @@ function mlarena_prepare_record($data) {
     require_once($CFG->dirroot . '/mod/mlarena/locallib.php');
 
     if ($data->reftype === MLARENA_REF_COURSE) {
+        $data->joincode = mlarena_parse_joincode($data->joincode ?? '');
         $data->competitionid = null;
         $data->showleaderboard = 0;
     } else {
