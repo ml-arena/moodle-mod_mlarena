@@ -1,0 +1,91 @@
+{
+  "challenge": {
+    "challenge_id": 251,
+    "metrics": [
+      {
+        "key": "reward",
+        "label": "F1-macro",
+        "source": "score",
+        "agg": "mean",
+        "order": "desc",
+        "format": "number",
+        "unit": null,
+        "precision": 3,
+        "is_ranking": true,
+        "visible": true
+      }
+    ],
+    "window_days": null,
+    "has_gpu": false,
+    "kernel_version": "file_v1"
+  },
+  "total": 2,
+  "leaders": [
+    {
+      "rank": 1,
+      "username": null,
+      "avatar_key": null,
+      "submission_id": null,
+      "submission_name": null,
+      "score": 0.8123,
+      "metrics": {
+        "reward": 0.8123
+      },
+      "metrics_window": null,
+      "score_ci95": null,
+      "n_episodes_total": 0,
+      "elo_variance": null,
+      "number_of_runs": null,
+      "created_at_ts": null,
+      "last_end_run_ts": null,
+      "is_my_submission": false,
+      "can_open": false,
+      "team_id": null,
+      "team_name": null,
+      "team_members": null,
+      "datagouv_reuse": null,
+      "action_time_max_sec": null,
+      "agent_metric_total_ram_max_bytes": null,
+      "agent_metric_vram_max_bytes": null,
+      "is_public": null,
+      "passed": true
+    },
+    {
+      "rank": 2,
+      "username": null,
+      "avatar_key": null,
+      "submission_id": null,
+      "submission_name": null,
+      "score": 0.4567,
+      "metrics": {
+        "reward": 0.4567
+      },
+      "metrics_window": null,
+      "score_ci95": null,
+      "n_episodes_total": 0,
+      "elo_variance": null,
+      "number_of_runs": null,
+      "created_at_ts": null,
+      "last_end_run_ts": null,
+      "is_my_submission": false,
+      "can_open": false,
+      "team_id": null,
+      "team_name": null,
+      "team_members": null,
+      "datagouv_reuse": null,
+      "action_time_max_sec": null,
+      "agent_metric_total_ram_max_bytes": null,
+      "agent_metric_vram_max_bytes": null,
+      "is_public": null,
+      "passed": false
+    }
+  ],
+  "me": null,
+  "around": null,
+  "matches": null,
+  "course_context": {
+    "course_id": 15,
+    "pass_threshold": 0.6,
+    "names_withheld": true
+  }
+}

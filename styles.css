@@ -40,3 +40,12 @@
 .mod-mlarena .mod-mlarena-leaderboard {
     width: 100%;
 }
+
+.mod-mlarena .mod-mlarena-embed-open {
+    display: flex;
+    justify-content: center;
+}
+
+.mod-mlarena .mod-mlarena-course-challenges {
+    margin-bottom: 0;
+}

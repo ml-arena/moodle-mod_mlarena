@@ -11,19 +11,19 @@ Assignment and the rest.
   academic course to any course section.
 * Students open the challenge from inside Moodle — either as a **landing page**
   with a launch button, or **embedded** in an iframe.
-* For course links, the ML-Arena **join code** is shown so students can
+* For course links, a card shows the course (name, organization, dates,
+  lessons, challenges) and the ML-Arena **join code** so students can
   self-enrol.
 * Optionally renders the challenge's **live leaderboard** on the activity page
-  (one row per participant or team, top 100), read from the public ML-Arena API
-  (with an optional filter to a specific ML-Arena course's students).
+  (one row per participant or team, top 100), read from the public ML-Arena API.
 
 It only reads **public**, unauthenticated ML-Arena endpoints
-(`GET /api/challenges/{id}` and `GET /api/leaderboard/challenge/{id}`), so no
-API token or Moodle personal data is sent to ML-Arena by the server. Version
-v1.0.0-beta3 or later is required: ML-Arena removed the older
-`/api/competitions/…` routes that v1.0.0-beta called, and the leaderboard keys
-(`mean_reward`, `elo_score`, `is_elo_score`, `metric`, `frontend_precision`)
-that v1.0.0-beta2 read.
+(`GET /api/challenges/{id}`, `GET /api/leaderboard/challenge/{id}` and
+`GET /api/academic_courses/enroll/{code}`), so no API token or Moodle personal
+data is sent to ML-Arena by the server. Version v1.0.0-beta4 or later is
+required: v1.0.0-beta3 refuses every board that declares the `energy` or `mass`
+metric formats (every code challenge's board), and older releases call routes
+and keys ML-Arena removed.
 
 ## Requirements
 
@@ -52,9 +52,10 @@ that v1.0.0-beta2 read.
 
 1. In a course, turn editing on and choose **Add an activity or resource →
    ML-Arena challenge**.
-2. Pick **Challenge** and enter the numeric challenge id (the `42` in
-   `https://ml-arena.com/viewchallenge/42`), **or** pick **Course** and enter
-   the course join code.
+2. Pick **Challenge** and enter the numeric challenge id (its authors find it
+   in the Studio address, the `42` in
+   `https://ml-arena.com/studio/challenges/42/overview`), **or** pick **Course**
+   and enter the course join code.
 3. Choose whether to show it as a landing page or embedded, and whether to show
    the leaderboard.
 4. Save. Students now see the activity in the course.
@@ -62,17 +63,25 @@ that v1.0.0-beta2 read.
 ## Known limitations
 
 * **Embedded display is read-only.** ML-Arena's sign-in cookie is not sent inside
-  an iframe on another site, so learners browse the embedded page signed out.
-  Use the landing page whenever learners must sign in to submit or join a team.
+  an iframe on another site, so learners browse the embedded page signed out. A
+  button above the embed opens ML-Arena in a new tab to sign in and submit; use
+  the landing page whenever learners must sign in to submit or join a team.
+* **Only public challenges show details and a leaderboard.** An open challenge
+  must be public; a course challenge shows only while its ML-Arena course is
+  public. A challenge of a private course (the usual class) shows "This
+  challenge is not public on ML-Arena": link its course with a **Course (join
+  code)** activity instead, which works for every course.
+* **A course challenge's board shows no names.** The plugin reads ML-Arena
+  anonymously, never as a member of the course, so the board shows ranks and
+  scores (and *Passed* when the course sets a bar) without participants. The
+  names are on ML-Arena, for members of the course.
 * **No grade or identity link.** Learners use their own ML-Arena account. Moodle
-  completion tracks views only, and no score is sent to the gradebook. To show
-  only your cohort on the leaderboard, enrol the learners in an ML-Arena course
-  and enter its id in *ML-Arena course id*.
+  completion tracks views only, and no score is sent to the gradebook. A cohort
+  board is the board of a challenge of the cohort's ML-Arena course.
 * **A course link opens the ML-Arena enrolment page.** The lessons stay on
   ML-Arena.
-* **Only public challenges show details and a leaderboard.** A private challenge
-  shows the "could not be loaded" notice.
-* The plugin ships English strings only.
+* The plugin ships English strings only; translations come through AMOS once
+  the plugin is in the Moodle Plugins directory.
 
 ## Privacy
 

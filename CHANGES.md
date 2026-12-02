@@ -2,6 +2,56 @@
 
 All notable changes to mod_mlarena are documented here.
 
+## v1.0.0-beta4 (2026-12-02)
+
+Since 2026-11-20 every code challenge's board declares an `energy` and a `mass`
+metric, formats v1.0.0-beta3 does not know, so v1.0.0-beta3 shows "The
+leaderboard could not be loaded" on those boards. Upgrade required.
+
+* Leaderboard values in the `energy` format (Wh) read in mWh / Wh / kWh, and in
+  the `mass` format (g) in mg / g / kg: the largest unit the value reaches, one
+  unit up when rounding reaches 1000, as on ML-Arena.
+* A format the plugin does not know reads as a plain number at its precision
+  (its unit in the header) instead of refusing the board. Only an envelope
+  without exactly one ranking descriptor, or with missing keys, is refused.
+* Removed the *Episodes* column (`n_episodes_total`, 0 on every board but
+  reinforcement-learning ones): the metric descriptors carry what a board shows.
+  Removed the now unused `episodes` language string.
+* The board of a course challenge withholds the names from the plugin
+  (`course_context.names_withheld`): the *Participant* and *Submission* columns
+  are left out and a note says the names are shown on ML-Arena to members of
+  the course. When the course sets a bar, a *Passed* column shows each row's
+  `passed`.
+* The leaderboard is requested without `course_id`: a course challenge's board
+  is always its class, and an open challenge refuses any `course_id` (a 400,
+  so the board did not render). The *ML-Arena course id* field is removed from
+  the form; the `leaderboardcourseid` column stays in the database, no longer
+  read nor written (no upgrade step). Removed the `leaderboardcourseid` and
+  `leaderboardcourseid_help` language strings.
+* A challenge the API does not show (404: a draft, or a challenge of a private
+  or archived course) says so, and points to the *Course (join code)* link,
+  instead of the generic notice; its board is not requested. Any other failure
+  (network, server error, unexpected payload) shows a "could not be loaded"
+  notice. The launch button renders in every case.
+* A challenge whose details say it has no leaderboard
+  (`capabilities.leaderboard` false: an exercise set) shows no board.
+* A course link shows a card read from `GET /api/academic_courses/enroll/{code}`
+  above the enrol button: the course name, its organization, dates, lesson
+  count, description and challenges. An unknown join code (404) and an ended or
+  archived course (410) each say so. New `course` cache (900 s).
+* Embedded display: a button above the iframe opens ML-Arena in a new tab to
+  sign in and submit (or enrol), since ML-Arena's session cookie is not sent
+  inside another site's iframe. The *Display* help says the embed is
+  read-only. Removed the `embedfallback` language string.
+* An activity that stored an embed height of 0 (saved in landing-page mode)
+  draws the site default height, and a new save stores the site default.
+* The *Challenge id* help says where an author finds the id (the Studio
+  address). Launch links stay on `/viewchallenge/{id}`, which ML-Arena
+  redirects to the challenge page for good (a challenge's slug changes on
+  rename, its id never does).
+* Fixed `mod_form.php` reading `$CFG` without `global $CFG`.
+* The privacy metadata says the challenge id or join code is what is sent.
+
 ## v1.0.0-beta3 (2026-10-02)
 
 ML-Arena's score model (2026-10-02) removed the leaderboard keys v1.0.0-beta2

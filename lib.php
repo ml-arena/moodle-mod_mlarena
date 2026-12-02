@@ -114,7 +114,8 @@ function mlarena_delete_instance($id) {
  * Normalise submitted form data into a storable record.
  *
  * Fields that do not apply to the chosen reference type are cleared so the
- * stored row is unambiguous.
+ * stored row is unambiguous. The `leaderboardcourseid` column is no longer
+ * read nor written (v1.0.0-beta4): a stored value stays as it is.
  *
  * @param stdClass $data Submitted form data.
  * @return stdClass
@@ -126,7 +127,6 @@ function mlarena_prepare_record($data) {
     if ($data->reftype === MLARENA_REF_COURSE) {
         $data->competitionid = null;
         $data->showleaderboard = 0;
-        $data->leaderboardcourseid = null;
     } else {
         $data->reftype = MLARENA_REF_COMPETITION;
         $data->joincode = null;
@@ -134,15 +134,15 @@ function mlarena_prepare_record($data) {
 
     if (empty($data->showleaderboard)) {
         $data->showleaderboard = 0;
-        $data->leaderboardcourseid = null;
-    }
-
-    if (empty($data->leaderboardcourseid)) {
-        $data->leaderboardcourseid = null;
     }
 
     if ((int)$data->display !== MLARENA_DISPLAY_EMBED) {
         $data->display = MLARENA_DISPLAY_PAGE;
+    }
+
+    // The height is asked only for an embedded display: keep a usable one for a later switch to embed.
+    if ((int)($data->iframeheight ?? 0) <= 0) {
+        $data->iframeheight = mlarena_get_default_iframeheight();
     }
 
     return $data;

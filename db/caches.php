@@ -44,4 +44,12 @@ $definitions = [
         'simpledata' => false,
         'ttl' => 900,
     ],
+
+    // Cached response of GET /api/academic_courses/enroll/{joincode}, keyed by join code.
+    'course' => [
+        'mode' => cache_store::MODE_APPLICATION,
+        'simplekeys' => false,
+        'simpledata' => false,
+        'ttl' => 900,
+    ],
 ];

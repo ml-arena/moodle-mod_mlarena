@@ -113,4 +113,26 @@ final class lib_test extends \advanced_testcase {
         ];
         $this->assertNull(mlarena_get_target_url($unconfigured));
     }
+
+    /**
+     * A height of 0 (saved in landing-page mode) is never stored nor drawn: the site default applies.
+     */
+    public function test_iframeheight_default(): void {
+        global $DB;
+        $this->resetAfterTest();
+        set_config('iframeheight', 600, 'mod_mlarena');
+
+        $course = $this->getDataGenerator()->create_course();
+        $module = $this->getDataGenerator()->create_module('mlarena', [
+            'course' => $course->id,
+            'display' => MLARENA_DISPLAY_PAGE,
+            'iframeheight' => 0,
+        ]);
+        $this->assertEquals(600, $DB->get_field('mlarena', 'iframeheight', ['id' => $module->id]));
+
+        $this->assertSame(600, mlarena_get_iframeheight((object)['iframeheight' => 0]));
+        $this->assertSame(900, mlarena_get_iframeheight((object)['iframeheight' => 900]));
+        set_config('iframeheight', '', 'mod_mlarena');
+        $this->assertSame(720, mlarena_get_iframeheight((object)['iframeheight' => 0]));
+    }
 }

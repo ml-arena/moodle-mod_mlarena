@@ -1,0 +1,31 @@
+{
+  "course": {
+    "id": 15,
+    "name": "Machine Learning Practice",
+    "code": "MLP-2026",
+    "slug": "machine-learning-practice",
+    "description": "Hands-on machine learning.\nOne challenge per session.",
+    "organization": {
+      "id": 3,
+      "slug": "example-university",
+      "name": "Example University",
+      "has_logo": false
+    },
+    "start_date": "2026-09-01",
+    "end_date": "2027-01-31",
+    "enrollment_state": "open"
+  },
+  "challenge_names": [
+    "Clinical Note Triage",
+    "House Prices",
+    "Digit Recognition",
+    "Sentiment",
+    "Churn",
+    "Forecasting",
+    "Segmentation"
+  ],
+  "lesson_count": 24,
+  "already_enrolled": false,
+  "ask_student_identity": true,
+  "has_student_info": false
+}

@@ -47,7 +47,6 @@ class mod_mlarena_generator extends testing_module_generator {
             'display' => 0,
             'iframeheight' => 720,
             'showleaderboard' => 0,
-            'leaderboardcourseid' => null,
         ];
 
         return parent::create_instance($record, (array)$options);

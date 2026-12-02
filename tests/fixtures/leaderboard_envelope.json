@@ -37,10 +37,35 @@
         "precision": 3,
         "is_ranking": false,
         "visible": false
+      },
+      {
+        "key": "energy",
+        "label": "Energy",
+        "source": "platform",
+        "agg": "mean",
+        "order": "asc",
+        "format": "energy",
+        "unit": null,
+        "precision": 2,
+        "is_ranking": false,
+        "visible": true
+      },
+      {
+        "key": "co2e",
+        "label": "CO2e / run",
+        "source": "platform",
+        "agg": "mean",
+        "order": "asc",
+        "format": "mass",
+        "unit": null,
+        "precision": 2,
+        "is_ranking": false,
+        "visible": false
       }
     ],
     "window_days": null,
-    "has_gpu": false
+    "has_gpu": false,
+    "kernel_version": "flex_v1"
   },
   "total": 1,
   "leaders": [
@@ -54,7 +79,9 @@
       "metrics": {
         "reward": 0.91234,
         "train_time": 12.5,
-        "action_time_max": 0.25
+        "action_time_max": 0.25,
+        "energy": 0.0042,
+        "co2e": 0.21
       },
       "metrics_window": null,
       "score_ci95": null,
@@ -64,9 +91,11 @@
       "created_at_ts": "2026-09-01T10:00:00Z",
       "last_end_run_ts": "2026-09-02T10:00:00Z",
       "is_my_submission": false,
+      "can_open": false,
       "team_id": null,
       "team_name": null,
       "team_members": [],
+      "datagouv_reuse": null,
       "action_time_max_sec": 0.25,
       "agent_metric_total_ram_max_bytes": null,
       "agent_metric_vram_max_bytes": null,
@@ -74,5 +103,6 @@
     }
   ],
   "me": null,
+  "around": null,
   "matches": null
 }

@@ -62,6 +62,40 @@ final class metric_format_test extends \basic_testcase {
     }
 
     /**
+     * Energy (Wh) and mass (g) read in the largest unit the value reaches, as on the ML-Arena console.
+     */
+    public function test_format_scaled(): void {
+        $nbsp = "\u{202F}";
+        $energy = $this->spec('energy', 2);
+        $this->assertSame(format_float(0, 2) . $nbsp . 'Wh', metric_format::format(0, $energy));
+        $this->assertSame(format_float(0.5, 2) . $nbsp . 'mWh', metric_format::format(0.0005, $energy));
+        // Rounding to the precision reaches 1000 mWh: one unit up.
+        $this->assertSame(format_float(1, 2) . $nbsp . 'Wh', metric_format::format(0.999996, $energy));
+        $this->assertSame(format_float(12.5, 2) . $nbsp . 'Wh', metric_format::format(12.5, $energy));
+        $this->assertSame(format_float(1.5, 2) . $nbsp . 'kWh', metric_format::format(1500, $energy));
+        $this->assertSame(format_float(1, 2) . $nbsp . 'kWh', metric_format::format(999.996, $energy));
+        // The largest unit is the ceiling.
+        $this->assertSame(format_float(2500, 2) . $nbsp . 'kWh', metric_format::format(2.5e6, $energy));
+        $this->assertSame(format_float(-1.5, 2) . $nbsp . 'kWh', metric_format::format(-1500, $energy));
+        $this->assertSame(format_float(-0.5, 2) . $nbsp . 'mWh', metric_format::format(-0.0005, $energy));
+
+        $mass = $this->spec('mass', 1);
+        $this->assertSame(format_float(210, 1) . $nbsp . 'mg', metric_format::format(0.21, $mass));
+        $this->assertSame(format_float(3.2, 1) . $nbsp . 'g', metric_format::format(3.2, $mass));
+        $this->assertSame(format_float(1.2, 1) . $nbsp . 'kg', metric_format::format(1234, $mass));
+    }
+
+    /**
+     * A format this plugin does not know, and a currency without a unit, read as a plain number.
+     */
+    public function test_format_unknown(): void {
+        $this->assertSame(format_float(1.23457, 5), metric_format::format(1.234567, $this->spec('duration', 5)));
+        $this->assertSame(format_float(12.5, 2), metric_format::format(12.5, $this->spec('currency', 2)));
+        // The unit of an unknown format goes in the header.
+        $this->assertSame('Label (L)', metric_format::header($this->spec('volume', 1, 'L')));
+    }
+
+    /**
      * A row without a value yet renders as a dash.
      */
     public function test_format_missing_value(): void {

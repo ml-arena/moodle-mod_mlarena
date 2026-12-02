@@ -29,23 +29,34 @@ namespace mod_mlarena\local;
  * - `percent`: a fraction shown x100 with a `%` sign;
  * - `seconds`: the value with an `s` suffix;
  * - `bytes`: the value scaled to B / KB / MB / GB / TB (base 1024);
- * - `currency`: the value with its `unit`; a whole amount drops its decimals.
+ * - `currency`: the value with its `unit`; a whole amount drops its decimals;
+ * - `energy`: a value in Wh, scaled to mWh / Wh / kWh;
+ * - `mass`: a value in g, scaled to mg / g / kg.
  *
  * A non-currency `unit` belongs to the column header, not to the value.
+ * A format this plugin does not know (one a newer ML-Arena added), and a
+ * currency without a unit, read as a plain number at `precision`, so a new
+ * format never takes a board down.
  *
  * @package    mod_mlarena
  * @copyright  2026 ML-Arena <contact@ml-arena.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class metric_format {
-    /** @var string[] The descriptor formats this plugin can display (ML-Arena's `MetricSpec.format`). */
-    public const FORMATS = ['number', 'integer', 'percent', 'seconds', 'bytes', 'currency'];
-
     /** @var string Narrow no-break space between a value and its unit. */
     protected const NARROW_NBSP = "\u{202F}";
 
     /** @var string[] Byte scale units. */
     protected const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
+
+    /**
+     * @var array[] The scaled formats' units, smallest first, each [name, factor to the base unit]:
+     * `energy` values are in Wh, `mass` values in g (ML-Arena's `metrics_schema`).
+     */
+    protected const SCALED_UNITS = [
+        'energy' => [['mWh', 1e-3], ['Wh', 1.0], ['kWh', 1e3]],
+        'mass' => [['mg', 1e-3], ['g', 1.0], ['kg', 1e3]],
+    ];
 
     /**
      * Format a value as its descriptor declares it.
@@ -62,8 +73,6 @@ class metric_format {
         $precision = (int)$spec['precision'];
 
         switch ($spec['format']) {
-            case 'number':
-                return format_float($value, $precision);
             case 'integer':
                 return format_float(round($value), 0);
             case 'percent':
@@ -73,10 +82,18 @@ class metric_format {
             case 'bytes':
                 return self::format_bytes($value, $precision);
             case 'currency':
+                if (empty($spec['unit'])) {
+                    return format_float($value, $precision);
+                }
                 $digits = floor($value) == $value ? format_float($value, 0) : format_float($value, $precision);
                 return $digits . self::NARROW_NBSP . $spec['unit'];
+            case 'energy':
+            case 'mass':
+                return self::format_scaled($value, $precision, self::SCALED_UNITS[$spec['format']]);
+            default:
+                // The `number` format, and any format this plugin does not know.
+                return format_float($value, $precision);
         }
-        throw new \coding_exception('mod_mlarena: unknown metric format ' . $spec['format']);
     }
 
     /**
@@ -105,5 +122,32 @@ class metric_format {
         }
         $i = (int)min(count(self::BYTE_UNITS) - 1, max(0, floor(log(abs($bytes)) / log(1024))));
         return format_float($bytes / (1024 ** $i), $i === 0 ? 0 : $precision) . self::NARROW_NBSP . self::BYTE_UNITS[$i];
+    }
+
+    /**
+     * A value scaled to the largest unit it reaches (mWh / Wh / kWh, mg / g / kg), the base unit for 0.
+     *
+     * One unit up when rounding to `precision` reaches 1000 (0.99999 Wh at 2
+     * decimals reads 1.00 Wh, not 1000.00 mWh), as on the ML-Arena console.
+     *
+     * @param float $value The value in the base unit (Wh or g).
+     * @param int $precision Decimals.
+     * @param array[] $units The units, smallest first, each [name, factor].
+     * @return string
+     */
+    protected static function format_scaled(float $value, int $precision, array $units): string {
+        $i = 1;
+        if ($value != 0) {
+            $i = 0;
+            foreach ($units as $j => $unit) {
+                if (abs($value) >= $unit[1]) {
+                    $i = $j;
+                }
+            }
+            if ($i < count($units) - 1 && round(abs($value) / $units[$i][1], $precision) >= 1000) {
+                $i++;
+            }
+        }
+        return format_float($value / $units[$i][1], $precision) . self::NARROW_NBSP . $units[$i][0];
     }
 }

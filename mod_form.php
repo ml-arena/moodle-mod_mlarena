@@ -39,6 +39,8 @@ class mod_mlarena_mod_form extends moodleform_mod {
      * Define the form fields.
      */
     public function definition() {
+        global $CFG;
+
         $mform = $this->_form;
 
         // General settings.
@@ -89,7 +91,7 @@ class mod_mlarena_mod_form extends moodleform_mod {
 
         $mform->addElement('text', 'iframeheight', get_string('iframeheight', 'mlarena'), ['size' => '6']);
         $mform->setType('iframeheight', PARAM_INT);
-        $mform->setDefault('iframeheight', get_config('mod_mlarena', 'iframeheight'));
+        $mform->setDefault('iframeheight', mlarena_get_default_iframeheight());
         $mform->hideIf('iframeheight', 'display', 'neq', MLARENA_DISPLAY_EMBED);
 
         // Leaderboard.
@@ -100,15 +102,24 @@ class mod_mlarena_mod_form extends moodleform_mod {
         $mform->addHelpButton('showleaderboard', 'showleaderboard', 'mlarena');
         $mform->hideIf('showleaderboard', 'reftype', 'neq', MLARENA_REF_COMPETITION);
 
-        $mform->addElement('text', 'leaderboardcourseid', get_string('leaderboardcourseid', 'mlarena'), ['size' => '10']);
-        $mform->setType('leaderboardcourseid', PARAM_INT);
-        $mform->addHelpButton('leaderboardcourseid', 'leaderboardcourseid', 'mlarena');
-        $mform->hideIf('leaderboardcourseid', 'reftype', 'neq', MLARENA_REF_COMPETITION);
-        $mform->hideIf('leaderboardcourseid', 'showleaderboard', 'notchecked');
-
         // Standard course module elements.
         $this->standard_coursemodule_elements();
         $this->add_action_buttons();
+    }
+
+    /**
+     * Prepare the stored values for the form.
+     *
+     * An activity saved in landing-page mode by an earlier release may hold an
+     * embed height of 0: offer the site default instead.
+     *
+     * @param array $defaultvalues The stored values, by reference.
+     */
+    public function data_preprocessing(&$defaultvalues) {
+        parent::data_preprocessing($defaultvalues);
+        if (array_key_exists('iframeheight', $defaultvalues) && (int)$defaultvalues['iframeheight'] <= 0) {
+            $defaultvalues['iframeheight'] = mlarena_get_default_iframeheight();
+        }
     }
 
     /**

@@ -54,8 +54,16 @@ function mlarena_get_base_url() {
     return rtrim($baseurl, '/');
 }
 
+/** Embed height in pixels when neither the activity nor the site sets one. */
+define('MLARENA_DEFAULT_IFRAMEHEIGHT', 720);
+
 /**
  * Build the public ML-Arena URL a learner should be sent to for this instance.
+ *
+ * A course link opens the course's enrolment page, `/enroll/{joincode}`. A
+ * challenge link opens `/viewchallenge/{id}`, which ML-Arena redirects for
+ * good to the challenge page, `/challenges/{slug}`. The slug is not used
+ * here: ML-Arena re-mints it on every rename, the id never changes.
  *
  * @param stdClass $mlarena The mlarena instance record.
  * @return moodle_url|null   The target URL, or null if the instance is not fully configured.
@@ -74,6 +82,30 @@ function mlarena_get_target_url($mlarena) {
         return null;
     }
     return new moodle_url($base . '/viewchallenge/' . (int)$mlarena->competitionid);
+}
+
+/**
+ * The site default embed height: the `iframeheight` setting, or 720 pixels when it is unset or not positive.
+ *
+ * @return int Pixels.
+ */
+function mlarena_get_default_iframeheight() {
+    $height = (int)get_config('mod_mlarena', 'iframeheight');
+    return $height > 0 ? $height : MLARENA_DEFAULT_IFRAMEHEIGHT;
+}
+
+/**
+ * The embed height of an instance: its own when positive, else the site default.
+ *
+ * An activity saved in landing-page mode may have stored 0, so a later switch
+ * to embedded display must not draw a 0 px iframe.
+ *
+ * @param stdClass $mlarena The mlarena instance record.
+ * @return int Pixels.
+ */
+function mlarena_get_iframeheight($mlarena) {
+    $height = (int)($mlarena->iframeheight ?? 0);
+    return $height > 0 ? $height : mlarena_get_default_iframeheight();
 }
 
 /**
